@@ -1,0 +1,8 @@
+{
+  "scope": "POSIX 常见 errno 的语义分类和平台原始码保留，区分 Darwin 和 Linux 的 EAGAIN。",
+  "domain": "两个平台的 0..39，核对 EAGAIN 和未映射分支。",
+  "mutant": [
+    "    if code == (if darwin { 35 } else { 11 }) { return \"EAGAIN\"; }",
+    "    if code == (if darwin { 11 } else { 35 }) { return \"EAGAIN\"; }"
+  ]
+}
